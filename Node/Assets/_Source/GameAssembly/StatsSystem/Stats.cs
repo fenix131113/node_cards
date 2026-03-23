@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using GameAssembly.StatsSystem.Data;
+using R3;
 using UnityEngine;
 
 namespace GameAssembly.StatsSystem
@@ -11,7 +12,7 @@ namespace GameAssembly.StatsSystem
 
         private readonly Dictionary<StatType, int> _stats = new();
 
-        public event Action<StatType> OnStatsUpdated;
+        public readonly ReactiveCommand<StatType> OnStatsUpdated = new();
 
         public Stats()
         {
@@ -29,7 +30,7 @@ namespace GameAssembly.StatsSystem
             _stats[statType] = Mathf.Clamp(_stats[statType] + value, 0, MAX_STAT_VALUE);
 
             if (_stats[statType] != temp)
-                OnStatsUpdated?.Invoke(statType);
+                OnStatsUpdated?.Execute(statType);
         }
     }
 }

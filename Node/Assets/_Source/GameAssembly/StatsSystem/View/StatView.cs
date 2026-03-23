@@ -1,4 +1,6 @@
-﻿using GameAssembly.StatsSystem.Data;
+﻿using System;
+using GameAssembly.StatsSystem.Data;
+using R3;
 using TMPro;
 using UnityEngine;
 
@@ -10,6 +12,7 @@ namespace GameAssembly.StatsSystem.View
         [SerializeField] private TMP_Text statValueLabel;
         
         private Stats _stats;
+        private IDisposable _subscription;
 
         public void Construct(Stats stats) => _stats = stats;
 
@@ -25,8 +28,8 @@ namespace GameAssembly.StatsSystem.View
             statValueLabel.text = _stats.GetValue(statType).ToString();
         }
         
-        private void Bind() => _stats.OnStatsUpdated += OnStatsUpdated;
+        private void Bind() => _subscription = _stats.OnStatsUpdated.Subscribe(OnStatsUpdated);
 
-        private void Expose() => _stats.OnStatsUpdated -= OnStatsUpdated;
+        private void Expose() => _subscription?.Dispose();
     }
 }
